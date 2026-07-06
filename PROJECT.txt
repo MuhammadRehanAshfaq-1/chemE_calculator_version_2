@@ -1,0 +1,352 @@
+# UNIT CONVERTOR
+def mass_convertor():
+    mass_units_kg = {
+        "kg" : 1,
+        "lb" : 0.45359237,
+        "g" : 0.001,
+        "mg" : 1E-6, 
+        "metric ton" : 1000,
+        "ounce" : 0.028,
+        "short tonne(US)" : 907.185,
+        "long tonne(UK)" : 1016.05,
+        "grain" : 6.4799E-5,    
+        "troy ounce" : 0.0311035,
+        "troy pound" : 0.373242,
+        "carat" : 2E-4,
+        "slug" : 14.59,
+        }
+    
+    while True:        
+        print("Available units: ")
+        for units in mass_units_kg:
+            print(units)
+            
+        print("Enter 0 in amount to exit and 1 to return to main menu")
+        print();    
+        print();
+        
+        mass = input("Enter your amount: ")
+        if mass == "0":
+            break; 
+        if mass == "1":
+            return();
+            
+        amount = float(mass)
+    
+        print()
+        convert_from = input("Enter the units to convert from: ")
+        
+        print()
+        convert_to = input("Enter the units to convert to: ")
+        
+        if convert_from not in mass_units_kg:
+            print("Invalid")
+            continue;
+            
+        if convert_to not in mass_units_kg:
+            print("Invalid")
+            continue;
+            
+        mass_in_kg = amount * mass_units_kg[convert_from]
+        desired_conversion = mass_in_kg/mass_units_kg[convert_to]
+        print(f"The conversion from {convert_from} to {convert_to} is about {desired_conversion}")
+        
+        return desired_conversion;
+        
+        print();    
+        print();    
+        print();
+        
+        
+    
+        
+def temperature_convertor():
+    print("You have selected the temperature unit conversion block")
+    print("Available units: ")
+    print("1 for Degree Celcius")
+    print("2 for Degree Fahrenheit")
+    print("3 for Kelvin")
+    print("4 for Degree Rankine")
+    print("Enter 0 to return to main menu.")
+    
+    option = int(input("Enter your choice: "))
+    if option == 0:
+        return();
+        
+        
+    if option == 1: 
+        temp = float(input("Enter the temperature in degree celcius: "))
+        while True:
+            print("Enter 1 to convert into Degree Fahrenheit")
+            print("Enter 2 to convert into Kelvin")
+            print("Enter 3 to convert into Degree Rankine")
+            print("Enter 0 to break")
+            
+            choice = int(input("Enter the conversion to unit: "))
+            if choice == 0:
+                break;
+            
+            if choice == 1:
+                temp_F = (1.8 * temp) + 32
+                print(f"The temperature in fahrenheit becomes {temp_F}")
+                return
+            
+            if choice == 2:
+                temp_K = temp + 273.15
+                print(f"The temperature in Kelvin becomes {temp_K}")
+                return
+            
+            if choice == 3:
+                temp_K = temp + 273.15
+                temp_R = 1.8 * temp_K
+                print(f"The temperature in degree Rankine is {temp_R}")
+                return
+            
+    if option == 2:
+        temp = float(input("Enter the temperature in Degree Fahrenheit: "))
+        while True:
+            print("Enter 1 to convert into Degree Rankine")
+            print("Enter 2 to convert into Degree Celcius")
+            print("Enter 3 to convert into Kelvin")
+            print("Enter 0 to break")
+            
+            choice = int(input("Enter the conversion to unit: "))
+            if choice == 0:
+                break;
+                
+            if choice == 1:            
+                temp_C = (temp-32)*0.5556
+                temp_K = temp_C + 273.15
+                temp_R = 1.8 * temp_K
+                print(f"The temperature in Rankine becomes {temp_R}")
+                return
+    
+            if choice == 2:
+                temp_C = (temp-32)*0.5556
+                print(f"The temperature in Celcius becomes {temp_C}")
+                return
+            
+            if choice == 3:
+                temp_C = (temp-32)*0.5556
+                temp_K = temp_C + 273.15
+                print(f"The temperature in Kelvin is {temp_K}")
+                return
+            
+    if option == 3:
+        temp = float(input("Enter the temperature in Kelvin: "))
+        while True:
+            print("Enter 1 to convert into Degree Fahrenheit")
+            print("Enter 2 to convert into Degree Celcius")
+            print("Enter 3 to convert into Degree Rankine")
+            print("Enter 0 to break")
+            
+            choice = int(input("Enter the conversion to unit: "))
+            if choice == 0:
+                break;
+                
+            if choice == 1:
+                temp_C = temp - 273.15
+                temp_F = (1.8 * temp_C) + 32
+                print(f"The temperature in fahrenheit becomes {temp_F}")
+                return
+            
+            if choice == 2:
+                temp_C = temp - 273.15
+                print(f"The temperature in Degree Celcius becomes {temp_C}")
+                return
+            
+            if choice == 3:
+                temp_R = 1.8 * temp
+                print(f"The temperature in degree Rankine is {temp_R}")
+                return
+            
+    if option == 4:
+        temp = float(input("Enter the temperature in Degree Rankine: "))
+        while True:
+            print("Enter 1 to convert into Degree Fahrenheit")
+            print("Enter 2 to convert into Degree Celcius")
+            print("Enter 3 to convert into Kelvin")
+            print("Enter 0 to break")
+            
+            choice = int(input("Enter the conversion to unit: "))
+            if choice == 0:
+                break;
+                
+            if choice == 1:
+                temp_K = temp / 1.8
+                temp_C = temp_K - 273.15
+                temp_F = (1.8 * temp_C) + 32
+                print(f"The temperature in fahrenheit becomes {temp_F}")
+                return
+            
+            if choice == 2:
+                temp_K = temp / 1.8
+                temp_C = temp_K - 273.15
+                print(f"The temperature in Degree Celcius becomes {temp_C}")
+                return
+            
+            if choice == 3:
+                temp_K = temp / 1.8
+                print(f"The temperature in Kelvin is {temp_K}")
+                return
+        
+def pressure_convertor():
+    print("You have entered Pressure unit convertor")
+    pressure_unit_Pa = {
+        "Pa" : 1,
+        "kPa" : 1000,
+        "MPa" : 1E6,
+        "bar" : 100000,
+        "millibar" : 100,
+        "standard atmosphere(atm)" : 101325,
+        "technical atmosphere(at)" : 98066.5,
+        "torr" : 133.322,
+        "mm of Hg" : 133.322,
+        "inch of Hg" : 3386.39,
+        "mm of water" : 9.80665,
+        "inch of water" : 249.089,
+        "pound per square inch (psi)" : 6894.76,
+        "pound per square foot (psf)" : 47.8803,
+        "dyne per cm square" : 0.1,
+        "kilopound per square inch (ksi)" : 6894757 
+    }
+    while True:
+        print("AVAILABLE UNITS: ")
+        for units in pressure_unit_Pa:
+            print(units)
+        print("To exit, enter 0 in amount and to return to main menu enter 1 in amount")
+        
+        print();
+        print();
+        
+        x = input("Enter the amount: ")
+        if x == "O":
+            break;
+        elif x == "1":
+            return();
+        else:
+            amount = float(x) 
+            convert_from = input("Enter the convert from unit: ")
+            convert_to = input("Enter the convert to unit: ")
+        
+            if convert_from not in pressure_unit_Pa:
+                print("Invalid selection. Enter again.")
+                continue
+            if convert_to not in pressure_unit_Pa:
+                print("Invalid selection. Enter again.")
+                continue
+                
+            pressure_in_Pa = amount * pressure_unit_Pa[convert_from]
+            desired_result = pressure_in_Pa / pressure_unit_Pa[convert_to]
+            
+            print(f"The value pressure after conversion from {convert_from} to {convert_to} is about {desired_result}")
+            
+ 
+def heat_calculation():
+    print("Enter 0 in amount to return to main menu.")
+    mass = float(input("Enter the mass of the substance in kg: "))
+    specific_heat = float(input("Enter the specific heat capacity of the substance in KJ/kg.K: "))
+    initial_temp = float(input("Enter the initial temperature of the substance in degree Celcius: "))
+    final_temp = float(input("Enter the final temperature of the substance in degree Celcius: "))
+    
+    if mass == 0:
+        return()
+    
+    initial_temp = initial_temp + 273.15
+    final_temp = final_temp + 273.15
+    
+    # Q = m*c*(T2-T1)
+    
+    chemical_heat = mass * specific_heat * (final_temp - initial_temp)
+    
+    print(f"The heat energy produced is about {chemical_heat} KJ")
+    
+def energy_calculation():
+    print("You have entered energy calculations by using input power.")
+    power = float(input("Enter the power consumption of the appliance in kW: "))
+    hours = float(input("Enter the total hours the appliance was used throughout the year: "))
+    
+    energy_in_kWh = power * hours
+    print("The total energy consumed by the appliance is", energy_in_kWh, "kWh")
+    
+def specific_volume():
+    print("You have entered the specific volume calculator")
+    mass = float(input("Kindly enter the mass of the substance in kg: "))
+    volume = float(input("Kindly enter the volume of the substance in m^3(meter cube): "))
+    
+    density = mass / volume
+    specific_volume = 1/density
+    
+    print("The specific volume of substance is ", specific_volume, "meter cube per kg")
+
+def moles_unit_convertor():
+    moles_unit_gmol = {
+        "gmol" : 1,
+        "kgmol" : 1000,
+        "lbmol" : 453
+    }
+    
+    while True:
+        print("Available units")
+        for units in moles_unit_gmol:
+            print(units)
+        
+        print("Enter 0 to return and 1 to calculate")
+        continuation = int(input("Do you want to return or continue calculations? "))
+        if continuation == 0:
+            return()
+        else:
+            moles = float(input("Enter the number of moles: "))
+            convert_from = input("Enter the unit to convert from: ")
+            convert_to = input("Enter the unit to convert to: ")
+            
+            moles_in_gmol = moles * moles_unit_gmol[convert_from]
+            required_moles = moles_in_gmol / moles_unit_gmol[convert_to]
+            
+            print(f"The number of moles in {convert_to} are {required_moles}")
+    
+
+def start():       
+    print()
+    print()
+    print("Welcome. You have entered chemical engineeing calculator.")
+    print("Which conversion would you like to choose?")
+    print("Enter 1 for mass unit conversions")
+    print("Enter 2 for temperature unit convertor")
+    print("Enter 3 for pressure unit convertor")
+    print("Enter 4 for chemical heat energy calculator")
+    print("Enter 5 to calculate the total energy produced using power consumed")
+    print("Enter 6 to calculate sensitive volume of a substance")
+    print("Enter 7 for moles unit convertor")
+    
+    
+    choice = int(input("Enter your choice: "))
+    
+    if choice == 1:
+        mass_convertor()
+        
+    elif choice == 2:
+        temperature_convertor()
+        
+    elif choice == 3:
+        pressure_convertor()
+        
+    elif choice == 4:
+        heat_calculation()
+        
+    elif choice == 5:
+        energy_calculation()
+        
+    elif choice == 6:
+        specific_volume()
+        
+    elif choice == 7:
+        moles_unit_convertor()
+        
+    else:
+        print("Invalid choice selected.")
+        print("Choose again.")
+        
+while True:
+    start()
+    
